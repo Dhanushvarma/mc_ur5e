@@ -8,6 +8,24 @@ This package contains a software representation, or a robot module, of [UR5e | U
 - [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/)
 - [mc_ur5e_description](https://github.com/isri-aist/mc_ur5e_description)
 
+## Tool variants
+
+With [mc_robot_tools](https://github.com/isri-aist/mc_robot_tools) installed, the module also provides the UR5e
+with tools on its flange (`tool0`), as [mc_kinova](https://github.com/isri-aist/mc_kinova) does for the Kinova Gen3.
+CMake finds mc_robot_tools by itself; only the tools it was built with are available.
+
+| Robot | Tools |
+|---|---|
+| `UR5eGripper` | the first gripper found (Robotiq 2F-85) |
+| `UR5eCamera` | RealSense D435 |
+| `UR5eCameraGripper` | RealSense D435, and the gripper on it |
+| `UR5e<tools>` | explicit, e.g. `UR5eRobotiq2f85Gripper`, `UR5eRealSenseD435Robotiq2f85Gripper` |
+| `UR5eCallM` | the CALL-M arm: its wrist mount `CallMEefMount` with the Robotiq 2F-85, as its MuJoCo model has them. The robot is named `ur5e`, like the plain UR5e |
+
+Every variant also exists with the `FloatingBase` suffix. The tools are checked against the base, shoulder, upper arm
+and forearm for self-collisions. The mimic joints of a gripper's linkage are not in the reference joint order: a
+driver reports and commands the actuated joint only, and the mimics follow it.
+
 ## Build instructions
 
 ```
