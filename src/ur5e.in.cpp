@@ -17,13 +17,16 @@ namespace mc_robots
 {
 
 UR5eRobotModule::UR5eRobotModule(const std::string & name, bool fixed)
-: mc_rbdyn::RobotModule(MC_UR5E_DESCRIPTION_PATH, name)
+: mc_rbdyn::RobotModule(MC_UR5E_DESCRIPTION_PATH, name, MC_UR5E_DESCRIPTION_PATH + "/urdf/ur5e.urdf")
 {
+  // UR7e shares the UR5e mechanical design: reuse the UR5e description files
+  rsdf_dir = path + "/rsdf/ur5e";
+
   // Makes all the basic initialization that can be done from an URDF file
   init(rbd::parsers::from_urdf_file(urdf_path, fixed));
 
   // Automatically load the convex hulls associated to each body
-  std::string convexPath = path + "/convex/" + name + "/";
+  std::string convexPath = path + "/convex/ur5e/";
   fs::path p(convexPath);
   if(fs::exists(p) && fs::is_directory(p))
   {

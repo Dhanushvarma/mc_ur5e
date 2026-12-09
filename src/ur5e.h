@@ -19,7 +19,7 @@ extern "C"
 {
   ROBOT_MODULE_API void MC_RTC_ROBOT_MODULE(std::vector<std::string> & names)
   {
-    names = {"UR5e", "UR5eFloatingBase", "UR7e"};
+    names = {"UR5e", "UR5eFloatingBase", "UR7e", "UR7eFloatingBase"};
   }
   ROBOT_MODULE_API void destroy(mc_rbdyn::RobotModule * ptr)
   {
