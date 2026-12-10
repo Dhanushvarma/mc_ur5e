@@ -1,5 +1,10 @@
 # UR5e | UR7e robot module for [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/)
 
+> **CALL-M line.** This fork's default branch `callm` is the version CALL-M (a UR5e on a TriOrb base, run by
+> the mc_rtc controller CallmWbc) uses; `main` mirrors isri-aist's `main`. The commits each NUC image was built from
+> are tagged `callm-nuc-<date>`. On top of isri-aist, `callm` adds tool variants with mc_robot_tools, among them the CALL-M
+> arm `UR5eCallM` and `UR5eCallMFloatingBase` (the wrist mount and the 2F-85).
+
 This package contains a software representation, or a robot module, of [UR5e | UR7e](https://www.universal-robots.com/products/ur5-robot/) robot platform. This robot module is used by [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/) framework to realize control of UR5e robot in simulation or in experiments with real platform.
 
 > **UR5e and UR7e share the same mechanical design.**
